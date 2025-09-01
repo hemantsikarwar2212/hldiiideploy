@@ -1,0 +1,69 @@
+modules = ["nodejs-20", "web"]
+run = "node index.js"
+
+[nix]
+channel = "stable-25_05"
+
+[deployment]
+run = ["sh", "-c", "node backend/server.js"]
+build = ["sh", "-c", "cd frontend && npm install && npm run build"]
+
+[workflows]
+runButton = "Start Full Stack App"
+
+[[workflows.workflow]]
+name = "Run Application"
+author = 39846973
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "node backend/server.js"
+
+[[workflows.workflow]]
+name = "Frontend Dev Server"
+author = 39846973
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd frontend && npm run dev"
+
+[[workflows.workflow]]
+name = "Full Stack App"
+author = 39846973
+mode = "parallel"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "node backend/server.js"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd frontend && npm run dev"
+
+[[workflows.workflow]]
+name = "Backend Only"
+author = 39846973
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "node backend/server.js"
+
+[[workflows.workflow]]
+name = "Start Full Stack App"
+author = 39846973
+mode = "parallel"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "node backend/server.js"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd frontend && npm run dev"
+
+[[ports]]
+localPort = 5000
+externalPort = 80
